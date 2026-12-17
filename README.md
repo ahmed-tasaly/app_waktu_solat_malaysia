@@ -1,10 +1,13 @@
+<p align="center">
+  <img width="100" height="100" src="./android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" alt="App icon" />
+</p>
+
 # Malaysia Prayer Time app / Apl Waktu Solat Malaysia
 
 ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=flat-square&logo=Flutter&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-[![Ready on PWA](https://img.shields.io/badge/Ready%20on-PWA-5a0fc8?style=flat-square)](https://waktusolat.web.app/)
-![Maintenance](https://img.shields.io/maintenance/yes/2024?style=flat-square)
-[![Installs](https://img.shields.io/badge/installs-50k+-informational?style=flat-square)](https://play.google.com/store/apps/details?id=live.iqfareez.waktusolatmalaysia)
+![Maintenance](https://img.shields.io/maintenance/yes/2026?style=flat-square)
+[![Installs](https://img.shields.io/badge/installs-100k+-informational?style=flat-square)](https://play.google.com/store/apps/details?id=live.iqfareez.waktusolatmalaysia)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/mptwaktusolat/app_waktu_solat_malaysia?style=flat-square)
 ![License](https://img.shields.io/github/license/mptwaktusolat/app_waktu_solat_malaysia?style=flat-square)
 [![style: flutter_lints](https://img.shields.io/badge/style-flutter__lints-4BC0F5.svg?style=flat-square)](https://pub.dev/packages/flutter_lints)
@@ -37,7 +40,7 @@ Features and troubleshooting steps are documented on the website: https://help.w
 For developers, see [wiki](https://github.com/mptwaktusolat/app_waktu_solat_malaysia/wiki).
 
 > [!NOTE]
-> I'm in the process in refactoring the codebase to make it more maintainable and readable since #230. So, the codebase might be a bit messy. Sorry.
+> I'm in the process in refactoring the codebase to make it more maintainable. So, the codebase might be a bit messy.
 
 ## Changelog History
 
@@ -60,36 +63,6 @@ Require **Android 4.4W and up**
 _I'm having difficulties updating the app in [Huawei App Gallery](https://appgallery.cloud.huawei.com/ag/n/app/C102547121?channelId=github&id=b4b4309a3f5a46cfabca1672b917609b&s=75C9C29E4E75B1193F97FCAB29C7789774C16C7625285C7D8F38ED8609BD6B70&detailType=0&v). So it will be very outdated._
 
 _Not available for iOS sorry :disappointed:_
-
-## Web app
-
-<a href='https://waktusolat.web.app/'><img alt='Open in Web' src='https://user-images.githubusercontent.com/60868965/99348515-bc2a5200-28d4-11eb-8d34-ac47f3e11f3d.png' style="max-width:45%;"/></a>
-
-_Web app working directory is moved to its own [repo](https://github.com/mptwaktusolat/app_waktu_solat_malaysia_web_legacy)_
-
-<!-- https://github.com/webmaxru/progressive-web-apps-logo -->
-
-## Try the pre-releases
-
-The pre-release track allows you to test the latest version of the app, which may include new features, bug fixes, or experimental features that are not yet ready for production in [discussions](https://github.com/mptwaktusolat/app_waktu_solat_malaysia/discussions).
-
-To try the pre-release version, download and install the `.apk` file from the [releases](https://github.com/mptwaktusolat/app_waktu_solat_malaysia/releases) page (look for the **pre-release** tag). Please don't forget to share your feedback and comments.
-
-Note: Pre-release versions are not always submitted to the Google Play Store (Beta track).
-
-## Devlogs
-
-[![Part 1](https://img.shields.io/badge/highlights-Part%201-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODcyMTc0ODcwODEzNjM1)
-[![Part 2](https://img.shields.io/badge/highlights-Part%202-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDQ2MjI5MzM4MjczODAw)
-[![Part 3](https://img.shields.io/badge/highlights-Part%203-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTM5MTYyNTU1MTQ0MjYx)
-[![Part 4](https://img.shields.io/badge/highlights-Part%204-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODg2ODQ3MDQwMjc2ODM3)
-[![Part 5](https://img.shields.io/badge/highlights-Part%205-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTE1MTkzNDAzODk3MDk1)
-[![Part 6](https://img.shields.io/badge/highlights-Part%206-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTA1NDI3MDQ1NDEzMDA0)
-[![Part 7](https://img.shields.io/badge/highlights-Part%207-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTE4NTU0NjEzMTg1NjQ0)
-[![Part 8](https://img.shields.io/badge/highlights-Part%208-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTU1MjM0NjM0OTAxMzg5)
-[![Part 9](https://img.shields.io/badge/highlights-Part%209-blueviolet?style=for-the-badge)](https://www.instagram.com/stories/highlights/17961012149100642/)
-[![Part 10](https://img.shields.io/badge/highlights-Part%2010-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MjcxMDUwODc3MTM1ODUy)
-[![Part 11](https://img.shields.io/badge/highlights-Part%2010-blueviolet?style=for-the-badge)](https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTc0NDgyMDQxNTA5ODcw)
 
 ## Motivation
 

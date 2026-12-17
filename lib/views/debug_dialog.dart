@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:provider/provider.dart';
 import 'package:restart_app/restart_app.dart';
 
-import '../constants.dart';
-import '../location_utils/location_data.dart';
+import '../providers/setting_provider.dart';
+import '../shared/constants/constants.dart';
+import '../shared/services/location_service/location_data.dart';
 import 'dev/widget_data_page.dart';
 
 class DebugDialog extends StatelessWidget {
@@ -13,6 +15,15 @@ class DebugDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    /// Build Flutter version info string
+    String getFlutterVersionInfo() {
+      final StringBuffer buffer = StringBuffer();
+      buffer.write('Version: ${FlutterVersion.version}');
+      buffer.write(' ');
+      buffer.write('Channel: ${FlutterVersion.channel}');
+      return buffer.toString();
+    }
+
     return Dialog(
       child: ListView(
         shrinkWrap: true,
@@ -23,15 +34,6 @@ class DebugDialog extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           ListTile(
-            title: const Text('Prayer time API calls'),
-            subtitle: Text(GetStorage().read(kStoredApiPrayerCall).toString()),
-            onLongPress: () {
-              Clipboard.setData(ClipboardData(
-                      text: GetStorage().read(kStoredApiPrayerCall)))
-                  .then((value) => Fluttertoast.showToast(msg: 'Copied url'));
-            },
-          ),
-          ListTile(
             title: const Text('Last position'),
             subtitle: Text(LocationData.position?.toString() ?? 'null'),
             onLongPress: () {
@@ -40,10 +42,6 @@ class DebugDialog extends StatelessWidget {
                   .then((value) =>
                       Fluttertoast.showToast(msg: 'Copied position'));
             },
-          ),
-          ListTile(
-            title: const Text('Current zone'),
-            subtitle: Text('${GetStorage().read(kStoredLocationJakimCode)}'),
           ),
           ListTile(
               title: const Text('Disable ads for 10 minutes'),
@@ -64,6 +62,19 @@ class DebugDialog extends StatelessWidget {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const WidgetDataPage()),
               );
+            },
+          ),
+          ListTile(
+            title: const Text('Flutter Version'),
+            subtitle: Text(getFlutterVersionInfo()),
+          ),
+          ListTile(
+            title: const Text('Turn off developer mode'),
+            onTap: () {
+              Provider.of<SettingProvider>(context, listen: false)
+                  .isDeveloperOption = false;
+              Fluttertoast.showToast(msg: 'Developer mode turned off');
+              Navigator.of(context).pop();
             },
           ),
         ],

@@ -1,22 +1,23 @@
 import 'package:auto_start_flutter/auto_start_flutter.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
-import '../constants.dart';
 import '../features/onboarding/views/components/autostart_setting_dialog.dart';
 import '../features/onboarding/views/components/notification_exact_alarm_permission_dialog.dart';
 import '../features/onboarding/views/components/notification_permission_dialog.dart';
+import '../features/prayer_zone/views/zone_chooser.dart';
+import '../features/theme_options/views/theme_options.dart';
+import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/locale_provider.dart';
+import '../shared/components/animated_moon.dart';
+import '../shared/constants/constants.dart';
 import 'settings/notification_page_setting.dart';
-import 'settings/theme_page.dart';
-import 'zone_chooser.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -164,24 +165,23 @@ class _OnboardingPageState extends State<OnboardingPage>
           width: 200,
         ),
         decoration: _pageDecoration,
-        bodyWidget: Consumer<LocaleProvider>(builder: (_, value, __) {
-          return Column(mainAxisSize: MainAxisSize.min, children: [
-            RadioListTile(
+        bodyWidget: Consumer<LocaleProvider>(builder: (_, value, _) {
+          return RadioGroup(
+            onChanged: (String? newValue) {
+              value.appLocale = newValue!;
+            },
+            groupValue: value.appLocale,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              RadioListTile(
                 value: "en",
-                groupValue: value.appLocale,
                 title: const Text("English"),
-                onChanged: (String? newValue) {
-                  value.appLocale = newValue!;
-                }),
-            RadioListTile(
+              ),
+              RadioListTile(
                 value: "ms",
-                groupValue: value.appLocale,
                 title: const Text("Bahasa Malaysia"),
-                onChanged: (String? newValue) {
-                  GetStorage().write(kAppLanguage, newValue);
-                  value.appLocale = newValue!;
-                }),
-          ]);
+              ),
+            ]),
+          );
         }),
       ),
       PageViewModel(
@@ -235,7 +235,7 @@ class _OnboardingPageState extends State<OnboardingPage>
             },
           ),
         ),
-        bodyWidget: const ThemesOption(),
+        bodyWidget: const ThemeOptions(),
         title: AppLocalizations.of(context)!.onboardingThemeFav,
         decoration: _pageDecoration,
       ),
@@ -243,33 +243,28 @@ class _OnboardingPageState extends State<OnboardingPage>
         image: Image.asset('assets/3d/Clock.png', width: 200),
         title: AppLocalizations.of(context)!.onboardingNotifOption,
         decoration: _pageDecoration,
-        bodyWidget: Column(mainAxisSize: MainAxisSize.min, children: [
-          RadioListTile(
+        bodyWidget: RadioGroup(
+          onChanged: (MyNotificationType? type) {
+            GetStorage().write(kNotificationType, type?.index);
+            setState(() => _notificationType = type!);
+          },
+          groupValue: _notificationType,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            RadioListTile(
               value: MyNotificationType.noazan,
-              groupValue: _notificationType,
               title: Text(AppLocalizations.of(context)!.onboardingNotifDefault),
-              onChanged: (MyNotificationType? type) {
-                GetStorage().write(kNotificationType, type?.index);
-                setState(() => _notificationType = type!);
-              }),
-          RadioListTile(
+            ),
+            RadioListTile(
               value: MyNotificationType.shortAzan,
-              groupValue: _notificationType,
               title:
                   Text(AppLocalizations.of(context)!.onboardingNotifShortAzan),
-              onChanged: (MyNotificationType? type) {
-                GetStorage().write(kNotificationType, type?.index);
-                setState(() => _notificationType = type!);
-              }),
-          RadioListTile(
+            ),
+            RadioListTile(
               value: MyNotificationType.azan,
-              groupValue: _notificationType,
               title: Text(AppLocalizations.of(context)!.onboardingNotifAzan),
-              onChanged: (MyNotificationType? type) {
-                GetStorage().write(kNotificationType, type?.index);
-                setState(() => _notificationType = type!);
-              }),
-        ]),
+            ),
+          ]),
+        ),
       ),
       PageViewModel(
         title: AppLocalizations.of(context)!.onboardingFinish,
@@ -282,6 +277,13 @@ class _OnboardingPageState extends State<OnboardingPage>
       ),
     ];
     return IntroductionScreen(
+        // enable safe area at the bottom. https://github.com/mptwaktusolat/app_waktu_solat_malaysia/issues/258
+        safeAreaList: [
+          false,
+          false,
+          false,
+          true
+        ],
         key: _introScreenKey,
         pages: pages,
         dotsDecorator: DotsDecorator(
@@ -291,18 +293,19 @@ class _OnboardingPageState extends State<OnboardingPage>
           activeShape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
         ),
-        overrideNext: TextButton(
-          child: Text(AppLocalizations.of(context)!.onboardingNext,
-              style: const TextStyle(fontWeight: FontWeight.w600)),
-          onPressed: () async {
-            /// Request necessary permissions for notification when transitioning to page 3 to final page
-            if (!_isDoneSetPermission &&
-                _introScreenKey.currentState!.controller.page!.toInt() == 3) {
-              await _requestNecessaryNotificationPermissions();
-            }
-            _introScreenKey.currentState?.next();
-          },
-        ),
+        overrideNext: (context, onNext) => TextButton(
+              child: Text(AppLocalizations.of(context)!.onboardingNext,
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
+              onPressed: () async {
+                /// Request necessary permissions for notification when transitioning to page 3 to final page
+                if (!_isDoneSetPermission &&
+                    _introScreenKey.currentState!.controller.page!.toInt() ==
+                        3) {
+                  await _requestNecessaryNotificationPermissions();
+                }
+                onNext?.call();
+              },
+            ),
         done: Text(AppLocalizations.of(context)!.onboardingDone,
             style: const TextStyle(fontWeight: FontWeight.w600)),
         doneSemantic: "Done button",

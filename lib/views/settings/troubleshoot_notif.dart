@@ -1,12 +1,13 @@
+import 'package:admonitions/admonitions.dart';
 import 'package:app_settings/app_settings.dart';
 import 'package:auto_start_flutter/auto_start_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../env.dart';
-import '../../utils/launch_url.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/constants/env.dart';
+import '../../shared/utils/launch_url.dart';
 
 final _mdStyleSheet = MarkdownStyleSheet(
   textAlign: WrapAlignment.spaceAround,
@@ -32,7 +33,12 @@ class TroubleshootNotif extends StatelessWidget {
                     return const SizedBox.shrink();
                   }
 
-                  return const _DeviceOKAdmonition();
+                  return PastelAdmonition.tip(
+                    text: AppLocalizations.of(context)!.notifTsAdmonition,
+                    icon: FaIcon(
+                      FontAwesomeIcons.check,
+                    ),
+                  );
                 },
               ),
               MarkdownBody(
@@ -57,37 +63,12 @@ class TroubleshootNotif extends StatelessWidget {
                       .resolve('/docs/troubleshoot/notifications')
                       .toString(),
                 ),
-                onTapLink: (_, href, __) =>
+                onTapLink: (_, href, _) =>
                     LaunchUrl.normalLaunchUrl(url: href!),
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _DeviceOKAdmonition extends StatelessWidget {
-  const _DeviceOKAdmonition();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-          color: Colors.green.withOpacity(.3),
-          borderRadius: BorderRadius.circular(16)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const FaIcon(FontAwesomeIcons.check),
-          const SizedBox(width: 15),
-          Flexible(
-            child: Text(AppLocalizations.of(context)!.notifTsAdmonition),
-          )
-        ],
       ),
     );
   }

@@ -14,7 +14,7 @@
         android:background="?attr/colorPrimaryContainer"
         android:orientation="horizontal"
         android:paddingHorizontal="14dp"
-        android:paddingVertical="8dp">
+        android:paddingVertical="4dp">
 
         <TextView
             android:id="@+id/widget_title"
@@ -28,8 +28,8 @@
             android:text=""
             android:textAlignment="gravity"
             android:textColor="?attr/colorOnPrimaryContainer"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textFontWeight="500"
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/widget_date"
@@ -42,18 +42,18 @@
             android:text="@string/widget_date_label"
             android:textAlignment="gravity"
             android:textColor="?attr/colorOnPrimaryContainer"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/outdated_text"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_weight="3"
         android:gravity="center"
         android:text="@string/widget_outdated_message"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="13sp"
-        android:layout_weight="3"
         android:visibility="gone" />
 
 
@@ -64,7 +64,7 @@
         android:layout_weight="3"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="8dp"
+        android:padding="4dp"
         android:visibility="visible">
 
         <!-- Subuh -->
@@ -77,21 +77,59 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="Subuh"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="14sp" />
+                android:textSize="@dimen/widget_prayer_label_text_size" />
 
             <TextView
                 android:id="@+id/subuh_time"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="-"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="15sp" />
+                android:textFontWeight="500"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
+        </LinearLayout>
+
+        <!-- Syuruk -->
+        <LinearLayout
+            android:id="@+id/syuruk_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="Syuruk"
+                android:textAlignment="gravity"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
+
+            <TextView
+                android:id="@+id/syuruk_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="-"
+                android:textAlignment="gravity"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textFontWeight="500"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
         </LinearLayout>
 
         <!-- Zohor -->
@@ -104,21 +142,26 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="Zohor"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="15sp" />
+                android:textSize="@dimen/widget_prayer_label_text_size" />
 
             <TextView
                 android:id="@+id/zuhur_time"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="-"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp" />
+                android:textFontWeight="500"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
         </LinearLayout>
 
         <!-- Asar -->
@@ -131,21 +174,26 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="Asar"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="15sp" />
+                android:textSize="@dimen/widget_prayer_label_text_size" />
 
             <TextView
                 android:id="@+id/asar_time"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="-"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp" />
+                android:textFontWeight="500"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
         </LinearLayout>
 
         <!-- Maghrib -->
@@ -158,21 +206,26 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="Maghrib"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="15sp" />
+                android:textSize="@dimen/widget_prayer_label_text_size" />
 
             <TextView
                 android:id="@+id/maghrib_time"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="-"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp" />
+                android:textFontWeight="500"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
         </LinearLayout>
 
         <!-- Isyak -->
@@ -185,21 +238,26 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="Isyak"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="15sp" />
+                android:textSize="@dimen/widget_prayer_label_text_size" />
 
             <TextView
                 android:id="@+id/isyak_time"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeTextType="uniform"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="-"
                 android:textAlignment="gravity"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp" />
+                android:textFontWeight="500"
+                android:textSize="@dimen/widget_prayer_label_text_size" />
         </LinearLayout>
     </LinearLayout>
 

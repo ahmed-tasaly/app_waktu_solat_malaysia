@@ -1,16 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants.dart';
+import '../../l10n/app_localizations.dart';
 import '../../providers/locale_provider.dart';
 import '../../providers/setting_provider.dart';
+import '../../shared/constants/constants.dart';
 import 'about_page.dart';
 import 'notification_page_setting.dart';
 
@@ -25,7 +24,7 @@ class SettingsPage extends StatelessWidget {
         centerTitle: true,
       ),
       body: Consumer<SettingProvider>(
-        builder: (_, setting, __) {
+        builder: (_, setting, _) {
           return ListView(
             padding: const EdgeInsets.only(left: 16.0, right: 16.0),
             children: [
@@ -44,10 +43,6 @@ class SettingsPage extends StatelessWidget {
                   child:
                       Text(AppLocalizations.of(context)!.settingNotification)),
               const NotificationSetting(),
-              Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text(AppLocalizations.of(context)!.settingSharing)),
-              const SharingSetting(),
               Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(AppLocalizations.of(context)!.settingMore)),
@@ -76,7 +71,7 @@ class LocaleSetting extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Consumer<LocaleProvider>(
-        builder: (_, value, __) {
+        builder: (_, value, _) {
           return ListTile(
             title: Text(AppLocalizations.of(context)!.settingLocaleTitle),
             trailing: DropdownButton<String>(
@@ -108,7 +103,7 @@ class FontSizeSetting extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Consumer<SettingProvider>(
-        builder: (_, value, __) => ListTile(
+        builder: (_, value, _) => ListTile(
           title: Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(AppLocalizations.of(context)!.settingFontSize),
@@ -120,42 +115,6 @@ class FontSizeSetting extends StatelessWidget {
             divisions: 6,
             value: value.prayerFontSize,
             onChanged: (double newValue) => value.prayerFontSize = newValue,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class SharingSetting extends StatelessWidget {
-  const SharingSetting({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Consumer<SettingProvider>(
-        builder: (_, value, __) => ListTile(
-          title: Padding(
-            padding: const EdgeInsets.only(top: 8.0, bottom: 2.0),
-            child: Text(
-              AppLocalizations.of(context)!.settingShareDefault,
-            ),
-          ),
-          subtitle: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            // pakai SegmentedButton tak lawa sangat
-            child: CupertinoSlidingSegmentedControl(
-              groupValue: value.sharingFormat,
-              onValueChanged: (dynamic newValue) =>
-                  value.sharingFormat = newValue,
-              children: {
-                //defaulted to always ask
-                0: Text(AppLocalizations.of(context)!.settingShareAsk),
-                1: Text(AppLocalizations.of(context)!.settingPlain),
-                2: const Text("WhatsApp"),
-                3: Text(AppLocalizations.of(context)!.settingCopy)
-              },
-            ),
           ),
         ),
       ),
@@ -269,7 +228,7 @@ class ClearCachedMptResponse extends StatelessWidget {
           final cachedKeys = GetStorage()
               .getKeys()
               .where((element) =>
-                  element.toString().startsWith('mpt-server-cache'))
+                  element.toString().startsWith(kNetworkCacheKeyPrefix))
               .toList();
           // delete the cache file
           await cachedKeys.forEach((element) => GetStorage().remove(element));
@@ -349,7 +308,7 @@ class OtherTimesSettings extends StatelessWidget {
     return Card(
       clipBehavior: Clip.hardEdge,
       child: Consumer<SettingProvider>(
-        builder: (_, value, __) => SwitchListTile(
+        builder: (_, value, _) => SwitchListTile(
           title: Text(AppLocalizations.of(context)!.settingOtherPrayer),
           // display 'Imsak, Syuruk & DHuha' according to locale
           subtitle: Text(
@@ -369,7 +328,7 @@ class TimeFormatSettings extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Consumer<SettingProvider>(
-        builder: (_, value, __) => ListTile(
+        builder: (_, value, _) => ListTile(
           title: Text(AppLocalizations.of(context)!.settingTimeFormat),
           trailing: DropdownButton(
             icon: const Padding(
